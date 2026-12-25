@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify shop.sql database loading
+        run: |
+          python -c "import sqlite3; conn=sqlite3.connect('shop.db'); conn.executescript(open('shop/shop.sql', encoding='utf-8').read()); assert conn.execute('SELECT COUNT(*) FROM orders').fetchone()[0] == 120"
+
+      - name: Run linter (ruff)
+        run: ruff check shop_agent eval tests
+
+      - name: Run offline test suite (pytest)
+        run: pytest -v

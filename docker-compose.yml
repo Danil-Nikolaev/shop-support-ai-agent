@@ -1,0 +1,22 @@
+services:
+  shop-agent:
+    build: .
+    image: shop-support-ai-agent:sandbox
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      SHOP_DB_PATH: /data/shop.db
+      TRACES_DIR: /data/traces
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001
+      - /data:rw,nosuid,size=64m,uid=10001,gid=10001

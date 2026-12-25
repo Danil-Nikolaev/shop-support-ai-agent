@@ -1,0 +1,31 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Runtime SQLite databases and trace logs
+shop.db
+*.db
+*.sqlite
+*.sqlite3
+traces/*.jsonl
+traces/**/*.jsonl
+!traces/.gitkeep
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
